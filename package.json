@@ -1,0 +1,19 @@
+{
+  "name": "techbook-hub",
+  "version": "1.0.0",
+  "description": "Website bán sách công nghệ (giao diện tối + neon) với tìm kiếm & lọc, giỏ hàng, mã giảm giá, đánh giá & wishlist (demo, chạy tĩnh).",
+  "scripts": {
+    "start": "npx serve .",
+    "build": "echo \"Static site - no build step\""
+  },
+  "keywords": [
+    "books",
+    "tech",
+    "ecommerce",
+    "frontend"
+  ],
+  "author": "",
+  "license": "MIT"
+}
+
+

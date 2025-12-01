@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>TechBook Hub - Cửa hàng sách công nghệ</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Website bán sách công nghệ với giao diện tối & neon hiện đại: tìm kiếm, lọc, giỏ hàng, mã giảm giá, đánh giá & bình luận, wishlist."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-bar">
+        <div class="brand">
+          <div class="brand-logo">TB</div>
+          <div class="brand-text">
+            <span class="brand-name">TechBook Hub</span>
+            <span class="brand-tagline">Sách công nghệ cho kỷ nguyên số</span>
+          </div>
+        </div>
+
+        <div class="search-area">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Tìm kiếm theo tên sách, tác giả, từ khóa..."
+          />
+          <button id="searchBtn" class="btn primary">Tìm</button>
+        </div>
+
+        <div class="user-area">
+          <div id="userGreeting" class="user-greeting">Khách</div>
+          <button id="loginBtn" class="btn ghost">Đăng nhập</button>
+          <button id="registerBtn" class="btn outline">Đăng ký</button>
+        </div>
+      </header>
+
+      <main class="main-layout">
+        <aside class="sidebar">
+          <section class="panel filters">
+            <h2>Bộ lọc</h2>
+
+            <label class="field">
+              <span>Danh mục</span>
+              <select id="categoryFilter">
+                <option value="">Tất cả</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Khoảng giá</span>
+              <div class="price-range">
+                <input
+                  type="number"
+                  id="priceMin"
+                  placeholder="Từ"
+                  min="0"
+                />
+                <span>-</span>
+                <input
+                  type="number"
+                  id="priceMax"
+                  placeholder="Đến"
+                  min="0"
+                />
+              </div>
+            </label>
+
+            <label class="field">
+              <span>Trạng thái</span>
+              <select id="stockFilter">
+                <option value="">Tất cả</option>
+                <option value="in">Còn hàng</option>
+                <option value="out">Hết hàng</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Sắp xếp</span>
+              <select id="sortSelect">
+                <option value="">Mặc định</option>
+                <option value="priceAsc">Giá tăng dần</option>
+                <option value="priceDesc">Giá giảm dần</option>
+                <option value="ratingDesc">Đánh giá cao nhất</option>
+                <option value="newest">Mới nhất</option>
+              </select>
+            </label>
+
+            <button id="clearFiltersBtn" class="btn ghost full-width">
+              Xóa bộ lọc
+            </button>
+          </section>
+
+          <section class="panel">
+            <h2>Wishlist (hết hàng)</h2>
+            <ul id="wishlistList" class="simple-list"></ul>
+          </section>
+        </aside>
+
+        <section class="content">
+          <section class="hero">
+            <div>
+              <h1>Khám phá kho sách công nghệ chọn lọc</h1>
+              <p>
+                Những cuốn sách mới nhất về lập trình, trí tuệ nhân tạo, kiến
+                trúc hệ thống, product, startup... dành riêng cho người yêu
+                công nghệ.
+              </p>
+            </div>
+            <div class="hero-highlight">
+              <div class="hero-number" id="heroBookCount">0+</div>
+              <div class="hero-label">Tựa sách</div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Kết quả</h2>
+              <span id="resultsCount" class="muted"></span>
+            </div>
+            <div id="booksGrid" class="books-grid"></div>
+          </section>
+
+          <section id="bookDetailSection" class="panel book-detail hidden">
+            <div class="panel-header">
+              <h2>Chi tiết sách</h2>
+              <button id="closeDetailBtn" class="btn ghost small">Đóng</button>
+            </div>
+            <div id="bookDetailContent"></div>
+          </section>
+        </section>
+
+        <aside class="sidebar right-sidebar">
+          <section class="panel cart-panel">
+            <h2>Giỏ hàng</h2>
+            <ul id="cartList" class="simple-list"></ul>
+
+            <div class="cart-summary">
+              <label class="field">
+                <span>Mã giảm giá</span>
+                <input
+                  type="text"
+                  id="couponInput"
+                  placeholder="Nhập mã (vd: TECH10)"
+                />
+              </label>
+              <button id="applyCouponBtn" class="btn secondary full-width">
+                Áp dụng
+              </button>
+              <div id="couponMessage" class="coupon-message"></div>
+
+              <div class="summary-row">
+                <span>Tạm tính</span>
+                <span id="subtotalValue">0₫</span>
+              </div>
+              <div class="summary-row">
+                <span>Giảm giá</span>
+                <span id="discountValue">0₫</span>
+              </div>
+              <div class="summary-row total">
+                <span>Tổng cộng</span>
+                <span id="totalValue">0₫</span>
+              </div>
+
+              <button class="btn primary full-width" id="checkoutBtn">
+                Thanh toán (demo)
+              </button>
+            </div>
+          </section>
+
+          <section class="panel community-panel">
+            <h2>Cộng đồng</h2>
+            <p class="muted small">
+              Đánh giá, để lại ý kiến cho từng cuốn sách trong phần chi tiết.
+            </p>
+            <ul id="recentReviews" class="simple-list small"></ul>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <!-- Auth Modals -->
+    <div id="modalOverlay" class="modal-overlay hidden"></div>
+
+    <div id="loginModal" class="modal hidden">
+      <div class="modal-header">
+        <h2>Đăng nhập</h2>
+        <button class="btn ghost small modal-close" data-modal="loginModal">
+          ✕
+        </button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span>Email</span>
+          <input type="email" id="loginEmail" placeholder="you@example.com" />
+        </label>
+        <label class="field">
+          <span>Mật khẩu</span>
+          <input type="password" id="loginPassword" />
+        </label>
+        <button id="doLoginBtn" class="btn primary full-width">
+          Đăng nhập
+        </button>
+        <button id="forgotPasswordBtn" class="link-btn">
+          Quên mật khẩu?
+        </button>
+      </div>
+    </div>
+
+    <div id="registerModal" class="modal hidden">
+      <div class="modal-header">
+        <h2>Đăng ký</h2>
+        <button
+          class="btn ghost small modal-close"
+          data-modal="registerModal"
+        >
+          ✕
+        </button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span>Họ tên</span>
+          <input type="text" id="registerName" placeholder="Nguyễn Văn A" />
+        </label>
+        <label class="field">
+          <span>Email</span>
+          <input
+            type="email"
+            id="registerEmail"
+            placeholder="you@example.com"
+          />
+        </label>
+        <label class="field">
+          <span>Mật khẩu</span>
+          <input type="password" id="registerPassword" />
+        </label>
+        <button id="doRegisterBtn" class="btn primary full-width">
+          Tạo tài khoản
+        </button>
+      </div>
+    </div>
+
+    <div id="forgotModal" class="modal hidden">
+      <div class="modal-header">
+        <h2>Quên mật khẩu</h2>
+        <button class="btn ghost small modal-close" data-modal="forgotModal">
+          ✕
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="muted small">
+          Nhập email đã đăng ký, hệ thống demo sẽ giả lập gửi đường dẫn đặt lại
+          mật khẩu.
+        </p>
+        <label class="field">
+          <span>Email</span>
+          <input type="email" id="forgotEmail" placeholder="you@example.com" />
+        </label>
+        <button id="doForgotBtn" class="btn primary full-width">
+          Gửi liên kết (demo)
+        </button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
+
+
