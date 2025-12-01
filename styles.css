@@ -262,6 +262,23 @@ body {
   color: var(--text-muted);
 }
 
+.inline-field-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.inline-field-row input {
+  flex: 1;
+}
+
+.login-extra-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4px;
+}
+
 input,
 select,
 textarea {

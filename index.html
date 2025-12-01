@@ -193,8 +193,12 @@
       </div>
       <div class="modal-body">
         <label class="field">
-          <span>Email</span>
-          <input type="email" id="loginEmail" placeholder="you@example.com" />
+          <span>Tên tài khoản</span>
+          <input
+            type="text"
+            id="loginUsername"
+            placeholder="Nhập tên tài khoản đã đăng ký"
+          />
         </label>
         <label class="field">
           <span>Mật khẩu</span>
@@ -203,9 +207,14 @@
         <button id="doLoginBtn" class="btn primary full-width">
           Đăng nhập
         </button>
-        <button id="forgotPasswordBtn" class="link-btn">
-          Quên mật khẩu?
-        </button>
+        <div class="login-extra-row">
+          <button id="forgotPasswordBtn" class="link-btn">
+            Quên mật khẩu?
+          </button>
+          <button id="loginToRegisterBtn" class="link-btn">
+            Đăng ký nếu chưa có tài khoản
+          </button>
+        </div>
       </div>
     </div>
 
@@ -221,17 +230,42 @@
       </div>
       <div class="modal-body">
         <label class="field">
-          <span>Họ tên</span>
-          <input type="text" id="registerName" placeholder="Nguyễn Văn A" />
-        </label>
-        <label class="field">
-          <span>Email</span>
+          <span>Tên tài khoản</span>
           <input
-            type="email"
-            id="registerEmail"
-            placeholder="you@example.com"
+            type="text"
+            id="registerUsername"
+            placeholder="Tên dùng để đăng nhập"
           />
         </label>
+        <label class="field">
+          <span>Gmail</span>
+          <div class="inline-field-row">
+            <input
+              type="email"
+              id="registerEmail"
+              placeholder="you@gmail.com"
+            />
+            <button
+              type="button"
+              id="registerSendCodeBtn"
+              class="btn ghost small"
+            >
+              Gửi mã
+            </button>
+          </div>
+        </label>
+        <div id="registerCodeGroup" class="field hidden">
+          <span>Mã xác nhận (6 số)</span>
+          <input
+            type="text"
+            id="registerCodeInput"
+            maxlength="6"
+            placeholder="Nhập mã đã gửi tới email"
+          />
+          <div class="muted small">
+            (Demo: mã sẽ hiển thị bằng thông báo trên trình duyệt.)
+          </div>
+        </div>
         <label class="field">
           <span>Mật khẩu</span>
           <input type="password" id="registerPassword" />
@@ -251,15 +285,43 @@
       </div>
       <div class="modal-body">
         <p class="muted small">
-          Nhập email đã đăng ký, hệ thống demo sẽ giả lập gửi đường dẫn đặt lại
-          mật khẩu.
+          Nhập email đã đăng ký để nhận mã xác nhận, sau đó đặt lại mật khẩu
+          mới.
         </p>
         <label class="field">
           <span>Email</span>
-          <input type="email" id="forgotEmail" placeholder="you@example.com" />
+          <div class="inline-field-row">
+            <input
+              type="email"
+              id="forgotEmail"
+              placeholder="you@example.com"
+            />
+            <button
+              type="button"
+              id="forgotSendCodeBtn"
+              class="btn ghost small"
+            >
+              Gửi mã
+            </button>
+          </div>
         </label>
+        <div id="forgotCodeGroup" class="field hidden">
+          <span>Mã xác nhận (6 số)</span>
+          <input
+            type="text"
+            id="forgotCodeInput"
+            maxlength="6"
+            placeholder="Nhập mã đã gửi tới email"
+          />
+        </div>
+        <div id="forgotNewPasswordGroup" class="field hidden">
+          <span>Mật khẩu mới</span>
+          <input type="password" id="forgotNewPassword" />
+          <span style="margin-top: 6px">Nhập lại mật khẩu mới</span>
+          <input type="password" id="forgotConfirmPassword" />
+        </div>
         <button id="doForgotBtn" class="btn primary full-width">
-          Gửi liên kết (demo)
+          Cập nhật mật khẩu
         </button>
       </div>
     </div>
@@ -267,6 +329,7 @@
     <script src="script.js"></script>
   </body>
   </html>
+
 
 
 

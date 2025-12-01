@@ -176,6 +176,8 @@ let state = {
   currentCoupon: null,
   currentDetailBookId: null,
   reviews: {}, // { bookId: [{user, rating, comment, createdAt}] }
+  registerVerification: null, // { email, code }
+  resetVerification: null, // { email, code }
 };
 
 // =============================
@@ -322,6 +324,14 @@ function bindEvents() {
     openModal("registerModal")
   );
 
+  const loginToRegisterBtn = byId("loginToRegisterBtn");
+  if (loginToRegisterBtn) {
+    loginToRegisterBtn.addEventListener("click", () => {
+      closeModal("loginModal");
+      openModal("registerModal");
+    });
+  }
+
   document.querySelectorAll(".modal-close").forEach((btn) => {
     btn.addEventListener("click", () => closeModal(btn.dataset.modal));
   });
@@ -333,10 +343,18 @@ function bindEvents() {
   // Auth actions
   byId("doLoginBtn").addEventListener("click", handleLogin);
   byId("doRegisterBtn").addEventListener("click", handleRegister);
+  byId("registerSendCodeBtn").addEventListener(
+    "click",
+    handleRegisterSendCode
+  );
   byId("forgotPasswordBtn").addEventListener("click", () => {
     closeModal("loginModal");
     openModal("forgotModal");
   });
+  byId("forgotSendCodeBtn").addEventListener(
+    "click",
+    handleForgotSendCode
+  );
   byId("doForgotBtn").addEventListener("click", handleForgotPassword);
 
   // Cart & coupon
@@ -374,15 +392,22 @@ function closeAllModals() {
 // =============================
 
 function handleLogin() {
-  const email = byId("loginEmail").value.trim().toLowerCase();
+  const usernameInput = byId("loginUsername").value.trim();
   const password = byId("loginPassword").value;
   const users = window.__techbook_users || [];
 
   const found = users.find(
-    (u) => u.email === email && u.password === password
+    (u) =>
+      (u.username && u.username === usernameInput) ||
+      (!u.username && u.name === usernameInput)
   );
   if (!found) {
-    alert("Sai email hoặc mật khẩu (demo).");
+    alert("Không tìm thấy tài khoản với tên đăng nhập này.");
+    return;
+  }
+
+  if (found.password !== password) {
+    alert("Mật khẩu không đúng.");
     return;
   }
 
@@ -393,43 +418,137 @@ function handleLogin() {
 }
 
 function handleRegister() {
-  const name = byId("registerName").value.trim();
+  const username = byId("registerUsername").value.trim();
   const email = byId("registerEmail").value.trim().toLowerCase();
   const password = byId("registerPassword").value;
+  const codeInput = byId("registerCodeInput").value.trim();
 
-  if (!name || !email || !password) {
-    alert("Vui lòng nhập đầy đủ thông tin.");
+  if (!username || !email || !password) {
+    alert("Vui lòng nhập đầy đủ tên tài khoản, email và mật khẩu.");
+    return;
+  }
+
+  if (!state.registerVerification || state.registerVerification.email !== email) {
+    alert("Vui lòng bấm 'Gửi mã' để nhận mã xác nhận email trước.");
+    return;
+  }
+
+  if (!codeInput || codeInput !== state.registerVerification.code) {
+    alert("Mã xác nhận email không đúng.");
     return;
   }
 
   const users = window.__techbook_users || [];
+  if (users.some((u) => u.username === username)) {
+    alert("Tên tài khoản đã được sử dụng, vui lòng chọn tên khác.");
+    return;
+  }
   if (users.some((u) => u.email === email)) {
     alert("Email đã được đăng ký.");
     return;
   }
 
-  const newUser = { name, email, password };
+  const newUser = { name: username, username, email, password };
   users.push(newUser);
   window.__techbook_users = users;
   saveToStorage(STORAGE_KEYS.USERS, users);
 
-  state.currentUser = { email, name };
+  state.currentUser = { email, name: username };
   saveToStorage(STORAGE_KEYS.CURRENT_USER, state.currentUser);
   updateUserUI();
   closeModal("registerModal");
 }
 
+function handleRegisterSendCode() {
+  const email = byId("registerEmail").value.trim().toLowerCase();
+  if (!email) {
+    alert("Vui lòng nhập email trước khi gửi mã.");
+    return;
+  }
+  if (!email.includes("@")) {
+    alert("Email không hợp lệ.");
+    return;
+  }
+
+  const code = String(Math.floor(100000 + Math.random() * 900000));
+  state.registerVerification = { email, code };
+  byId("registerCodeGroup").classList.remove("hidden");
+
+  alert(
+    "Đây là demo, mã xác nhận đã 'được gửi' tới email của bạn.\nMã là: " +
+      code
+  );
+}
+
 function handleForgotPassword() {
+  const email = byId("forgotEmail").value.trim().toLowerCase();
+  const codeInput = byId("forgotCodeInput").value.trim();
+  const newPassword = byId("forgotNewPassword").value;
+  const confirmPassword = byId("forgotConfirmPassword").value;
+
+  if (
+    !email ||
+    !codeInput ||
+    !newPassword ||
+    !confirmPassword
+  ) {
+    alert("Vui lòng nhập đầy đủ email, mã xác nhận và mật khẩu mới.");
+    return;
+  }
+
+  if (!state.resetVerification || state.resetVerification.email !== email) {
+    alert("Vui lòng bấm 'Gửi mã' để nhận mã xác nhận trước.");
+    return;
+  }
+
+  if (codeInput !== state.resetVerification.code) {
+    alert("Mã xác nhận không đúng.");
+    return;
+  }
+
+  if (newPassword !== confirmPassword) {
+    alert("Mật khẩu nhập lại không khớp.");
+    return;
+  }
+
+  const users = window.__techbook_users || [];
+  const user = users.find((u) => u.email === email);
+  if (!user) {
+    alert("Không tìm thấy tài khoản với email này.");
+    return;
+  }
+
+  user.password = newPassword;
+  window.__techbook_users = users;
+  saveToStorage(STORAGE_KEYS.USERS, users);
+
+  alert("Đổi mật khẩu thành công. Bạn có thể đăng nhập với mật khẩu mới.");
+  closeModal("forgotModal");
+}
+
+function handleForgotSendCode() {
   const email = byId("forgotEmail").value.trim().toLowerCase();
   if (!email) {
     alert("Vui lòng nhập email.");
     return;
   }
+
+  const users = window.__techbook_users || [];
+  const user = users.find((u) => u.email === email);
+  if (!user) {
+    alert("Không tìm thấy tài khoản với email này.");
+    return;
+  }
+
+  const code = String(Math.floor(100000 + Math.random() * 900000));
+  state.resetVerification = { email, code };
+  byId("forgotCodeGroup").classList.remove("hidden");
+  byId("forgotNewPasswordGroup").classList.remove("hidden");
+
   alert(
-    "Đây là demo. Trong hệ thống thật, một email đặt lại mật khẩu sẽ được gửi tới: " +
-      email
+    "Đây là demo, mã xác nhận đặt lại mật khẩu đã 'được gửi' tới email của bạn.\nMã là: " +
+      code
   );
-  closeModal("forgotModal");
 }
 
 function updateUserUI() {
