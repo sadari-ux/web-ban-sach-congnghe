@@ -17,6 +17,8 @@ const SAMPLE_BOOKS = [
     description:
       "Cuốn sách kinh điển về cách viết mã rõ ràng, dễ bảo trì, giúp các lập trình viên phát triển như một craftsman thực thụ.",
     relatedIds: ["b2", "b3"],
+    cover:
+      "https://placehold.co/160x220/050715/38f9ff?text=Clean+Code",
   },
   {
     id: "b2",
@@ -32,6 +34,8 @@ const SAMPLE_BOOKS = [
     description:
       "Giới thiệu những nguyên tắc thiết kế kiến trúc hệ thống linh hoạt, dễ mở rộng, dễ kiểm thử và bền vững theo thời gian.",
     relatedIds: ["b1", "b4"],
+    cover:
+      "https://placehold.co/160x220/050715/38f9ff?text=Clean+Architecture",
   },
   {
     id: "b3",
@@ -47,6 +51,8 @@ const SAMPLE_BOOKS = [
     description:
       "Tổng hợp các mẫu thiết kế hướng đối tượng kinh điển, nền tảng cho thiết kế phần mềm hiện đại.",
     relatedIds: ["b1", "b2"],
+    cover:
+      "https://placehold.co/160x220/050715/38f9ff?text=Design+Patterns",
   },
   {
     id: "b4",
@@ -62,6 +68,8 @@ const SAMPLE_BOOKS = [
     description:
       "Những lời khuyên thực tế, sắc bén cho lập trình viên hiện đại về cách làm việc hiệu quả và phát triển sự nghiệp.",
     relatedIds: ["b1", "b5"],
+    cover:
+      "https://placehold.co/160x220/050715/38f9ff?text=Pragmatic+Programmer",
   },
   {
     id: "b5",
@@ -77,6 +85,8 @@ const SAMPLE_BOOKS = [
     description:
       "Cuốn sách toàn diện về deep learning, bao gồm nền tảng toán học, thuật toán và các kiến trúc mạng nơ-ron hiện đại.",
     relatedIds: ["b6"],
+    cover:
+      "https://placehold.co/160x220/050715/38f9ff?text=Deep+Learning",
   },
   {
     id: "b6",
@@ -92,6 +102,8 @@ const SAMPLE_BOOKS = [
     description:
       "Hướng dẫn thực hành xây dựng các mô hình machine learning và deep learning với thư viện phổ biến.",
     relatedIds: ["b5"],
+    cover:
+      "https://placehold.co/160x220/050715/38f9ff?text=Hands-On+ML",
   },
   {
     id: "b7",
@@ -107,6 +119,8 @@ const SAMPLE_BOOKS = [
     description:
       "Giới thiệu và hướng dẫn triển khai ứng dụng trên Kubernetes, nền tảng orchestration container phổ biến nhất hiện nay.",
     relatedIds: ["b8"],
+    cover:
+      "https://placehold.co/160x220/050715/38f9ff?text=Kubernetes",
   },
   {
     id: "b8",
@@ -122,6 +136,8 @@ const SAMPLE_BOOKS = [
     description:
       "Triết lý và thực hành SRE (Site Reliability Engineering) của Google, nền tảng cho vận hành hệ thống quy mô lớn.",
     relatedIds: ["b7"],
+    cover:
+      "https://placehold.co/160x220/050715/38f9ff?text=SRE",
   },
 ];
 
@@ -525,6 +541,21 @@ function renderBooks() {
     const card = document.createElement("div");
     card.className = "book-card";
 
+    const top = document.createElement("div");
+    top.className = "book-card-top";
+
+    const coverWrap = document.createElement("div");
+    coverWrap.className = "book-cover";
+    if (book.cover) {
+      const img = document.createElement("img");
+      img.src = book.cover;
+      img.alt = `Bìa sách ${book.title}`;
+      coverWrap.appendChild(img);
+    }
+
+    const info = document.createElement("div");
+    info.className = "book-info";
+
     const title = document.createElement("div");
     title.className = "book-title";
     title.textContent = book.title;
@@ -554,6 +585,13 @@ function renderBooks() {
 
     meta.appendChild(price);
     meta.appendChild(badges);
+
+    info.appendChild(title);
+    info.appendChild(author);
+    info.appendChild(meta);
+
+    top.appendChild(coverWrap);
+    top.appendChild(info);
 
     const tags = document.createElement("div");
     tags.className = "book-tags";
@@ -598,9 +636,7 @@ function renderBooks() {
     actions.appendChild(detailBtn);
     actions.appendChild(mainBtn);
 
-    card.appendChild(title);
-    card.appendChild(author);
-    card.appendChild(meta);
+    card.appendChild(top);
     card.appendChild(tags);
     card.appendChild(actions);
 
@@ -622,6 +658,7 @@ function openBookDetail(bookId) {
   const section = byId("bookDetailSection");
   const container = byId("bookDetailContent");
   section.classList.remove("hidden");
+  section.scrollIntoView({ behavior: "smooth", block: "start" });
   container.innerHTML = "";
 
   const wrapper = document.createElement("div");
@@ -682,6 +719,16 @@ function openBookDetail(bookId) {
 
   const side = document.createElement("div");
   side.className = "book-detail-side";
+
+  if (book.cover) {
+    const cover = document.createElement("div");
+    cover.className = "book-detail-cover";
+    const img = document.createElement("img");
+    img.src = book.cover;
+    img.alt = `Bìa sách ${book.title}`;
+    cover.appendChild(img);
+    side.appendChild(cover);
+  }
 
   const addBtn = document.createElement("button");
   if (book.inStock) {
@@ -1189,5 +1236,6 @@ function handleCheckout() {
       "\nTrong bản thật, bạn sẽ được chuyển sang cổng thanh toán."
   );
 }
+
 
 

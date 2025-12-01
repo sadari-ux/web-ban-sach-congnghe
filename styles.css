@@ -455,6 +455,37 @@ textarea {
     background 0.16s ease-out;
 }
 
+.book-card-top {
+  display: flex;
+  gap: 8px;
+}
+
+.book-cover {
+  flex: 0 0 60px;
+  height: 86px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: radial-gradient(circle at top, rgba(56, 249, 255, 0.25), transparent 60%),
+    linear-gradient(150deg, #02030a, #050715);
+  box-shadow:
+    0 0 10px rgba(56, 249, 255, 0.4),
+    0 8px 18px rgba(0, 0, 0, 0.9);
+}
+
+.book-cover img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.book-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
 .book-card::before {
   content: "";
   position: absolute;
@@ -739,6 +770,24 @@ textarea {
   gap: 6px;
 }
 
+.book-detail-cover {
+  width: 130px;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 6px;
+  align-self: flex-start;
+  box-shadow:
+    0 0 18px rgba(56, 249, 255, 0.8),
+    0 18px 40px rgba(0, 0, 0, 0.95);
+}
+
+.book-detail-cover img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
 .book-detail-side .btn {
   font-size: 12px;
 }
@@ -994,5 +1043,6 @@ textarea {
     align-items: flex-start;
   }
 }
+
 
 
